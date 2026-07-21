@@ -11,15 +11,20 @@ interface BarcodeScannerProps {
 const hints = new Map()
 hints.set(DecodeHintType.TRY_HARDER, true)
 
+const CONFIRM_DELAY_MS = 700
+
 export function BarcodeScanner({ onDetected, onClose }: BarcodeScannerProps) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const controlsRef = useRef<IScannerControls | null>(null)
+  const detectedRef = useRef(false)
   const [error, setError] = useState<string | null>(null)
+  const [detectedCode, setDetectedCode] = useState<string | null>(null)
 
   useEffect(() => {
     const reader = new BrowserMultiFormatReader(hints)
     let cancelled = false
     let stopped = false
+    let confirmTimeout: number | undefined
 
     const stop = () => {
       if (stopped) return
@@ -39,9 +44,17 @@ export function BarcodeScanner({ onDetected, onClose }: BarcodeScannerProps) {
         videoRef.current!,
         (result, _err, controls) => {
           controlsRef.current = controls
-          if (cancelled || !result) return
+          if (cancelled || !result || detectedRef.current) return
+          detectedRef.current = true
           stop()
-          onDetected(result.getText())
+
+          const text = result.getText()
+          setDetectedCode(text)
+          navigator.vibrate?.(200)
+
+          confirmTimeout = window.setTimeout(() => {
+            if (!cancelled) onDetected(text)
+          }, CONFIRM_DELAY_MS)
         },
       )
       .catch((err) => {
@@ -52,6 +65,7 @@ export function BarcodeScanner({ onDetected, onClose }: BarcodeScannerProps) {
 
     return () => {
       cancelled = true
+      window.clearTimeout(confirmTimeout)
       stop()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -62,11 +76,21 @@ export function BarcodeScanner({ onDetected, onClose }: BarcodeScannerProps) {
       {error ? (
         <p className="text-sm text-red-400">{error}</p>
       ) : (
-        <div className="overflow-hidden rounded-lg bg-black">
+        <div className="relative overflow-hidden rounded-lg bg-black">
           <video ref={videoRef} className="aspect-video w-full object-cover" muted playsInline />
+          {detectedCode && (
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-emerald-950/85">
+              <span className="text-4xl">✓</span>
+              <span className="rounded bg-emerald-600 px-3 py-1 font-mono text-sm text-white">
+                {detectedCode}
+              </span>
+            </div>
+          )}
         </div>
       )}
-      <p className="mt-3 text-center text-xs text-slate-400">Point the camera at a barcode</p>
+      <p className="mt-3 text-center text-xs text-slate-400">
+        {detectedCode ? 'Barcode detected!' : 'Point the camera at a barcode'}
+      </p>
       <button
         type="button"
         onClick={onClose}

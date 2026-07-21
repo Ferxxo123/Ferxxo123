@@ -19,6 +19,7 @@ export function BatchDetail() {
   const [quantity, setQuantity] = useState(1)
   const [scannerOpen, setScannerOpen] = useState(false)
   const [submitting, setSubmitting] = useState(false)
+  const [justScanned, setJustScanned] = useState(false)
 
   async function loadBatch() {
     if (!id) return
@@ -84,6 +85,8 @@ export function BatchDetail() {
   function handleScanned(code: string) {
     setBarcode(code)
     setScannerOpen(false)
+    setJustScanned(true)
+    window.setTimeout(() => setJustScanned(false), 3000)
   }
 
   function handleSubmit(e: FormEvent) {
@@ -102,12 +105,24 @@ export function BatchDetail() {
 
       <form onSubmit={handleSubmit} className="mb-6 space-y-3 rounded-xl border border-slate-800 bg-slate-900 p-4">
         <div className="flex gap-2">
-          <input
-            value={barcode}
-            onChange={(e) => setBarcode(e.target.value)}
-            placeholder="Barcode"
-            className="flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-white outline-none focus:border-emerald-500"
-          />
+          <div className="relative flex-1">
+            <input
+              value={barcode}
+              onChange={(e) => {
+                setBarcode(e.target.value)
+                setJustScanned(false)
+              }}
+              placeholder="Barcode"
+              className={`w-full rounded-lg border bg-slate-950 px-3 py-2 pr-24 text-white outline-none transition-colors focus:border-emerald-500 ${
+                justScanned ? 'border-emerald-500' : 'border-slate-700'
+              }`}
+            />
+            {justScanned && (
+              <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-xs font-medium text-emerald-400">
+                ✓ Scanned
+              </span>
+            )}
+          </div>
           <button
             type="button"
             onClick={() => setScannerOpen(true)}
