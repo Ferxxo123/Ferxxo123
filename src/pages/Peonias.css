@@ -1,0 +1,168 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap');
+
+.peonias-page {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+.peonias-script {
+  font-family: 'Dancing Script', cursive;
+}
+
+/* --- intro --- */
+@keyframes peonias-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.peonias-fade-up {
+  opacity: 0;
+  animation: peonias-fade-up 0.9s ease-out forwards;
+}
+
+@keyframes peonias-drift {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-18px) rotate(8deg);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+.peonias-drift {
+  animation: peonias-drift 6s ease-in-out infinite;
+}
+
+/* --- stems / leaves --- */
+@keyframes peonias-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.peonias-stem {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: peonias-draw 1.3s ease-in-out forwards;
+}
+
+@keyframes peonias-leaf {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.peonias-leaf {
+  opacity: 0;
+  transform-origin: 0 0;
+  animation: peonias-leaf 0.6s ease-out forwards;
+}
+
+/* --- petals --- */
+@keyframes peonias-bloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.peonias-petal {
+  opacity: 0;
+  transform-origin: 0 0;
+  animation: peonias-bloom 0.7s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+
+/* --- envelope --- */
+@keyframes peonias-envelope-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.peonias-envelope-in {
+  opacity: 0;
+  animation: peonias-envelope-in 0.7s ease-out forwards;
+}
+
+@keyframes peonias-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+.peonias-pulse {
+  animation: peonias-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes peonias-hint {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.peonias-hint {
+  animation: peonias-hint 2s ease-in-out infinite;
+}
+
+/* --- letter --- */
+@keyframes peonias-letter-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.peonias-letter-in {
+  animation: peonias-letter-in 0.55s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes peonias-overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.peonias-overlay-in {
+  animation: peonias-overlay-in 0.4s ease-out forwards;
+}

@@ -5,6 +5,7 @@ import { Layout } from './components/Layout'
 import { Login } from './pages/Login'
 import { Batches } from './pages/Batches'
 import { BatchDetail } from './pages/BatchDetail'
+import { Peonias } from './pages/Peonias'
 
 function App() {
   return (
@@ -12,6 +13,7 @@ function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/login" element={<Login />} />
+          <Route path="/peonias" element={<Peonias />} />
           <Route
             path="/"
             element={
